@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>绿谷碳中和科技园 · 销售话术手册</title>
+<style>
+  :root {
+    --green-dark: #1A5C3A;
+    --green-mid: #2E7D52;
+    --green-light: #E8F5EE;
+    --green-accent: #3DAA6A;
+    --amber: #F59E0B;
+    --amber-light: #FEF3C7;
+    --blue: #185FA5;
+    --blue-light: #EBF4FF;
+    --coral: #993C1D;
+    --coral-light: #FEF0EC;
+    --white: #FFFFFF;
+    --off: #F7FAF8;
+    --dark: #1C1C1C;
+    --mid: #555;
+    --muted: #888;
+    --border: #D8EDE0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--off);
+    color: var(--dark);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+
+  /* ── Top Nav ── */
+  header {
+    background: var(--green-dark);
+    color: white;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+  }
+  .logo { font-size: 15px; font-weight: 600; letter-spacing: 0.05em; opacity: 0.95; }
+  .logo span { color: var(--green-accent); }
+  .nav-tabs { display: flex; gap: 4px; }
+  .nav-tab {
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    color: rgba(255,255,255,0.7);
+    transition: all 0.15s;
+    border: none;
+    background: transparent;
+  }
+  .nav-tab:hover { background: rgba(255,255,255,0.1); color: white; }
+  .nav-tab.active { background: var(--green-accent); color: white; }
+
+  /* ── Layout ── */
+  .container { max-width: 960px; margin: 0 auto; padding: 28px 20px 80px; }
+
+  /* ── Section ── */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ── Phase cards ── */
+  .phase {
+    background: white;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 22px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.1s;
+  }
+  .phase-header:hover { background: var(--green-light); }
+  .phase-num {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; flex-shrink: 0;
+  }
+  .phase-title { font-size: 16px; font-weight: 600; flex: 1; }
+  .phase-meta { font-size: 12px; color: var(--muted); }
+  .phase-arrow { font-size: 18px; color: var(--muted); transition: transform 0.2s; }
+  .phase.open .phase-arrow { transform: rotate(90deg); }
+  .phase-body { display: none; padding: 0 22px 22px; border-top: 1px solid var(--border); }
+  .phase.open .phase-body { display: block; }
+
+  /* ── Logic box ── */
+  .logic-box {
+    background: var(--amber-light);
+    border-left: 3px solid var(--amber);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    margin: 16px 0 12px;
+    font-size: 13px;
+    color: #7C4A00;
+  }
+  .logic-box strong { display: block; margin-bottom: 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--amber); }
+
+  /* ── Question block ── */
+  .question-block {
+    background: var(--blue-light);
+    border-left: 3px solid var(--blue);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13.5px;
+    color: #0D3A6E;
+  }
+  .question-block strong { display: block; margin-bottom: 6px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--blue); }
+  .q-item { margin: 5px 0; display: flex; gap: 8px; }
+  .q-item::before { content: "Q"; font-weight: 700; color: var(--blue); flex-shrink: 0; font-size: 12px; margin-top: 1px; }
+
+  /* ── Script block ── */
+  .script-block {
+    background: var(--off);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin: 10px 0;
+    font-size: 14px;
+  }
+  .script-label {
+    font-size: 11px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.06em; color: var(--muted); margin-bottom: 8px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .script-label .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .script-text { line-height: 1.75; color: var(--dark); }
+  .script-text em { color: var(--green-mid); font-style: normal; font-weight: 500; }
+
+  /* ── Tip ── */
+  .tip {
+    background: var(--coral-light);
+    border-left: 3px solid var(--coral);
+    border-radius: 0 6px 6px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 13px;
+    color: var(--coral);
+  }
+  .tip strong { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 3px; }
+
+  /* ── Objection card ── */
+  .objection { background: white; border-radius: 10px; border: 1px solid var(--border); margin: 12px 0; overflow: hidden; }
+  .obj-q { padding: 14px 18px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+  .obj-q:hover { background: #fafafa; }
+  .obj-q span { font-size: 14px; }
+  .obj-q::after { content: "▸"; color: var(--muted); transition: transform 0.2s; }
+  .objection.open .obj-q::after { transform: rotate(90deg); }
+  .obj-a { display: none; padding: 14px 18px 16px; border-top: 1px solid var(--border); background: var(--off); }
+  .objection.open .obj-a { display: block; }
+  .obj-logic { font-size: 12px; color: var(--muted); margin-bottom: 8px; font-style: italic; }
+  .obj-script { font-size: 14px; line-height: 1.75; }
+  .obj-script em { color: var(--green-mid); font-style: normal; font-weight: 500; }
+
+  /* ── Flow section ── */
+  .flow-step {
+    display: flex; gap: 16px; margin: 16px 0; align-items: flex-start;
+  }
+  .flow-num {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--green-dark); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; flex-shrink: 0; margin-top: 2px;
+  }
+  .flow-content { flex: 1; }
+  .flow-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .flow-desc { font-size: 13.5px; color: var(--mid); }
+
+  /* ── Tags ── */
+  .tag {
+    display: inline-block; padding: 3px 10px; border-radius: 20px;
+    font-size: 12px; font-weight: 500; margin: 2px 3px 2px 0;
+  }
+  .tag-green { background: var(--green-light); color: var(--green-dark); }
+  .tag-amber { background: var(--amber-light); color: #7C4A00; }
+  .tag-blue { background: var(--blue-light); color: var(--blue); }
+
+  /* ── Page title ── */
+  .page-title { margin-bottom: 24px; }
+  .page-title h1 { font-size: 22px; font-weight: 700; color: var(--green-dark); margin-bottom: 6px; }
+  .page-title p { font-size: 14px; color: var(--muted); }
+
+  h3 { font-size: 14px; font-weight: 600; color: var(--green-dark); margin: 18px 0 8px; }
+
+  .divider { height: 1px; background: var(--border); margin: 20px 0; }
+
+  /* Phase colors */
+  .p1 .phase-num { background: #E8F5EE; color: var(--green-dark); }
+  .p2 .phase-num { background: #EBF4FF; color: var(--blue); }
+  .p3 .phase-num { background: var(--amber-light); color: #7C4A00; }
+  .p4 .phase-num { background: var(--coral-light); color: var(--coral); }
+  .p5 .phase-num { background: #F0E8FF; color: #6030B0; }
+
+  /* Quick ref */
+  .quick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .quick-card { background: white; border-radius: 10px; border: 1px solid var(--border); padding: 16px; }
+  .quick-card h4 { font-size: 13px; font-weight: 600; color: var(--green-dark); margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .quick-item { display: flex; gap: 8px; margin: 7px 0; font-size: 13px; color: var(--mid); align-items: flex-start; }
+  .quick-item::before { content: "·"; color: var(--green-accent); font-size: 18px; line-height: 1.2; flex-shrink: 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">LVG <span>绿谷</span> · 销售话术手册</div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showSection('flow')">销售流程</button>
+    <button class="nav-tab" onclick="showSection('scripts')">话术模板</button>
+    <button class="nav-tab" onclick="showSection('objections')">异议处理</button>
+    <button class="nav-tab" onclick="showSection('quickref')">快速参考</button>
+  </div>
+</header>
+
+<div class="container">
+
+<!-- ══════════════ 销售流程 ══════════════ -->
+<div id="flow" class="section active">
+  <div class="page-title">
+    <h1>销售流程总览</h1>
+    <p>每个阶段有明确目标和判断标准，不跳步骤</p>
+  </div>
+
+  <div class="flow-step">
+    <div class="flow-num">1</div>
+    <div class="flow-content">
+      <div class="flow-title">初步接触 — 建立联系，判断意向强度</div>
+      <div class="flow-desc">目标：弄清楚客户现在的处境，判断他是"在看"还是"有需求"。<br>判断标准：能说出当前痛点（租金贵/空间不够/形象弱）= 有价值，继续推进。</div>
+      <div style="margin-top:8px">
+        <span class="tag tag-green">问处境</span>
+        <span class="tag tag-blue">问时间</span>
+        <span class="tag tag-amber">问决策人</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="flow-step">
+    <div class="flow-num">2</div>
+    <div class="flow-content">
+      <div class="flow-title">邀约到访 — 让空间说话</div>
+      <div class="flow-desc">目标：把人带进来。任何话术的效果都比不上客户站在7.2米层高里的感受。<br>判断标准：只要他来了，成功概率就提升50%以上。</div>
+      <div style="margin-top:8px">
+        <span class="tag tag-green">制造理由来访</span>
+        <span class="tag tag-amber">降低门槛</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="flow-step">
+    <div class="flow-num">3</div>
+    <div class="flow-content">
+      <div class="flow-title">现场带看 — 把卖点和他的需求挂钩</div>
+      <div class="flow-desc">目标：不是介绍园区，是帮他想象他入驻后的样子。每个空间节点都要和他具体的业务挂钩。<br>判断标准：他开始问"这能不能做…"，说明进入了想象状态。</div>
+      <div style="margin-top:8px">
+        <span class="tag tag-green">按需求选路线</span>
+        <span class="tag tag-blue">问用途</span>
+        <span class="tag tag-amber">算账</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="flow-step">
+    <div class="flow-num">4</div>
+    <div class="flow-content">
+      <div class="flow-title">跟进逼单 — 制造决策压力</div>
+      <div class="flow-desc">目标：把"在考虑"变成"现在决定"。要用真实的紧迫感，不要假的。<br>判断标准：他提出具体问题（价格/首付/贷款）= 进入决策阶段，立刻跟进。</div>
+      <div style="margin-top:8px">
+        <span class="tag tag-green">现房告急</span>
+        <span class="tag tag-amber">T3时间窗口</span>
+        <span class="tag tag-blue">算清楚账</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="flow-step">
+    <div class="flow-num">5</div>
+    <div class="flow-content">
+      <div class="flow-title">成交收尾 — 巩固决定，要求转介绍</div>
+      <div class="flow-desc">目标：让客户成为你的渠道。已入驻的老客户介绍来的，转化率是陌生客户的3倍以上。<br>判断标准：每一个成交客户都应该在入驻后30天内被问到"有没有朋友也在找地方"。</div>
+      <div style="margin-top:8px">
+        <span class="tag tag-green">巩固决定</span>
+        <span class="tag tag-blue">主动要求转介</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ 话术模板 ══════════════ -->
+<div id="scripts" class="section">
+  <div class="page-title">
+    <h1>话术模板</h1>
+    <p>每条话术标注目的和逻辑，不是背稿，是理解后自己说</p>
+  </div>
+
+  <!-- Phase 1 -->
+  <div class="phase p1 open">
+    <div class="phase-header" onclick="togglePhase(this)">
+      <div class="phase-num">1</div>
+      <div class="phase-title">初步接触 · 摸清处境</div>
+      <div class="phase-meta">电话/微信/协会渠道</div>
+      <div class="phase-arrow">▸</div>
+    </div>
+    <div class="phase-body">
+      <div class="logic-box">
+        <strong>为什么这样开场</strong>
+        大多数销售一上来就介绍产品，客户直接防御。正确的做法是先让客户说话——问他现在的处境，他一说就暴露了痛点，你再用你的产品去接那个痛点，说服力完全不同。
+      </div>
+
+      <div class="question-block">
+        <strong>必问问题 · 摸清处境</strong>
+        <div class="q-item">您现在办公室/厂房是租的还是买的，大概多大？</div>
+        <div class="q-item">租了多少年了？合同什么时候到期？</div>
+        <div class="q-item">有没有考虑过置换或者买下来？</div>
+        <div class="q-item">您公司现在做什么业务，有没有展示或者生产的需求？</div>
+        <div class="q-item">这个决定是您一个人能定，还是需要其他人参与？</div>
+      </div>
+
+      <h3>开场话术 A — 协会/政府渠道引荐后</h3>
+      <div class="script-block">
+        <div class="script-label"><div class="dot" style="background:var(--green-accent)"></div>话术</div>
+        <div class="script-text">
+          "您好，我是绿谷碳中和科技园的XXX，XX协会的YYY说您最近在关注太原这边的产业园。<em>我不是来跟您介绍项目的</em>，就是想聊聊您现在的情况——您现在在哪里办公，大概多大面积？"
+        </div>
+      </div>
+      <div class="tip"><strong>逻辑</strong>"我不是来介绍项目的"这句话能立刻降低防御。开口就是"我们园区有多好"，对方会直接挂电话。</div>
+
+      <h3>开场话术 B — 主动开发/陌生电话</h3>
+      <div class="script-block">
+        <div class="script-label"><div class="dot" style="background:var(--green-accent)"></div>话术</div>
+        <div class="script-text">
+          "打扰您一分钟——我们在太原综改区有一个产业园，<em>现房</em>，一层层高7.2米，整栋独立产权。我知道您现在不一定有需求，但您现在办公的地方是租的吗？能不能问一下大概花多少租金？"
+        </div>
+      </div>
+      <div class="tip"><strong>逻辑</strong>"现房"和"7.2米"是两个能让人停下来的关键词。后面立刻问租金，是把谈话拉到钱的层面——客户在算账的时候是最清醒的，也是最容易被说服的。</div>
+    </div>
+  </div>
+
+  <!-- Phase 2 -->
+  <div class="phase p2">
+    <div class="phase-header" onclick="togglePhase(this)">
+      <div class="phase-num">2</div>
+      <div class="phase-title">邀约到访 · 降低门槛</div>
+      <div class="phase-meta">目标：让他来看，别想太多</div>
+      <div class="phase-arrow">▸</div>
+    </div>
+    <div class="phase-body">
+      <div class="logic-box">
+        <strong>为什么要专门做邀约话术</strong>
+        客户说"改天去看看"≠他会去。邀约的核心是把"看房"这件事的门槛降到零——不是"来看房"，是"来吃个饭顺便转转"。同时给他一个来的理由，而不是买楼的压力。
+      </div>
+
+      <div class="question-block">
+        <strong>必问问题 · 敲定时间</strong>
+        <div class="q-item">您这周哪天比较方便，上午还是下午？</div>
+        <div class="q-item">您从哪边过来，我给您规划一下路线（顺便确认他会来）。</div>
+        <div class="q-item">您来的时候要不要带上您的合伙人/财务？（判断决策人）</div>
+      </div>
+
+      <h3>邀约话术 A — 直接邀约</h3>
+      <div class="script-block">
+        <div class="script-label"><div class="dot" style="background:var(--blue)"></div>话术</div>
+        <div class="script-text">
+          "不管您最后买不买，<em>来看一眼</em>是值得的。我们一楼层高7.2米，你在太原找不到第二个地方有这个数字。而且是现房，看完就是看完了，没有任何购买压力。您这周四还是周五方便？"
+        </div>
+      </div>
+      <div class="tip"><strong>逻辑</strong>"没有购买压力"是关键。客户最怕去了之后被推销。先承诺无压力，他才愿意来。来了再说别的。</div>
+
+      <h3>邀约话术 B — 借势邀约（T3即将开通）</h3>
+      <div class="script-block">
+        <div class="script-label"><div class="dot" style="background:var(--blue)"></div>话术</div>
+        <div class="script-text">
+          "T3航站楼快开了，我们园区离那里5分钟。<em>等开通之后再来看</em>，这边的价格大概率就不是现在这个了。我不是催您买，是说趁现在来看一眼，至少心里有数。您哪天有空？"
+        </div>
+      </div>
+      <div class="tip"><strong>逻辑</strong>"等开通之后再来看"——这句话制造了一个窗口期的概念。不是逼买，是在帮他做信息储备。客户对这种话接受度很高。</div>
+
+      <h3>邀约话术 C — 吃饭顺便参观</h3>
+      <div class="script-block">
+        <div class="script-label"><div class="dot" style="background:var(--blue)"></div>话术</div>
+        <div class="script-text">
+          "我们园区有自己的食堂，环境还不错。<em>要不这样</em>，您哪天过来这边，我请您吃个午饭，顺便把园区转一圈，也就一个小时。看完如果没感觉我们还是朋友，怎么样？"
+        </div>
+      </div>
+      <div class="tip"><strong>逻辑</strong>把看房变成吃饭，门槛降到最低。食堂是园区已运营配套，这个邀约本身就展示了配套水平。</div>
+    </div>
+  </div>
+
+  <!-- Phase 3 -->
+  <div class="phase p3">
+    <div class="phase-header" onclick="togglePhase(this)">
+      <div class="phase-num">3</div>
+      <div class="phase-title">现场带看 · 把卖点和需求挂钩</div>
+      <div class="phase-meta">带看路线：大门→大堂→一楼→露台→配套</div>
+      <div class="phase-arrow">▸</div>
+    </div>
+    <div class="phase-body">
+      <div class="logic-box">
+        <strong>带看的核心逻辑</strong>
+        带看不是导游，是顾问。导游说"这里是大堂，层高7.2米"，顾问说"您看这里，您之前提到要放大型设备——就这个空间，同等面积你能装的东西比普通厂房多一倍"。每个节点都要把空间和他的具体需求对应起来。
+      </div>
+
+      <div class="question-block">
+        <strong>进门前必问 · 定带看路线</strong>
+        <div class="q-item">您这次来主要想看什么——是想了解空间感，还是对某个具体功能区更感兴趣？</div>
+        <div class="q-item">您现在的空间哪里最让您头疼？（让他说出痛点，带看时反复呼应）</div>
+        <div class="q-item">您有没有大型设备、展示台或者特殊的空间需求？</div>
+      </div>
+
+      <h3>节点1 · 大门+外立面</h3>
+      <div class="script-block">
+        <div class="script-label"><div class="dot" style="background:var(--amber)"></div>话术</div>
+        <div class="script-text">
+          "您看这个外立面——<em>您的公司名称可以挂在这里</em>。不是楼里一块牌子，是整栋楼的标识。这个东西，租办公室永远买不到。"
+        </div>
+      </div>
+      <div class="tip"><strong>逻辑</strong>企业主对形象感很敏感，尤其是老板。这句话触发的是身份认同，不是功能需求。先让他产生情感共鸣，后面说价格才容易。</div>
+
+      <h3>节点2 · 一楼大堂（7.2米）</h3>
+      <div class="script-block">
+        <div class="script-label"><div class="dot" style="background:var(--amber)"></div>话术</div>
+        <div class="script-text">
+          "您抬头看一下——这是7.2米。太原现在卖的所有产业园，没有第二个这个数字。<em>光这一层</em>，您可以做展厅、放大型设备、做发布活动。如果您做夹层，相当于一层变成一层半用，钱还是按一层付的。"
+        </div>
+      </div>
+      <div class="tip"><strong>逻辑</strong>数字比描述有力。"7.2米"说出来就是竞争优势。后面立刻接夹层的算法，把空间优势转化成财务优势——客户的大脑开始算账了。</div>
+
+      <h3>节点3 · 露台/屋顶</h3>
+      <div class="script-block">
+        <div class="script-label"><div class="dot" style="background:var(--amber)"></div>话术</div>
+        <div class="script-text">
+          "这个露台是白送的，大概XX平米。您可以做员工休闲区，可以做户外会议，可以装个小花园。<em>这部分面积，您在合同里是不花钱的。</em>"
+        </div>
+      </div>
+      <div class="tip"><strong>逻辑</strong>"白送"这个词要主动说出来。客户在算账的时候会自动把赠送面积折算成单价优势，这是我们的真实优势，要帮他算清楚。</div>
+
+      <h3>节点4 · 配套区（食堂/会议室）</h3>
+      <div class="script-block">
+        <div class="script-label"><div class="dot" style="background:var(--amber)"></div>话术</div>
+        <div class="script-text">
+          "食堂已经在运营了，阶梯会议室也可以预约。<em>您不用自己配置这些</em>——很多企业买了地方，这些运营配套才是大头。我们这里直接帮您省掉了。"
+        </div>
+      </div>
+      <div class="tip"><strong>逻辑</strong>把共享配套翻译成"省掉的成本"，而不是"我们有什么"。客户关心的是钱，不是配置。</div>
+    </div>
+  </div>
+
+  <!-- Phase 4 -->
+  <div class="phase p4">
+    <div class="phase-header" onclick="togglePhase(this)">
+      <div class="phase-num">4</div>
+      <div class="phase-title">算账逼单 · 帮他做决定</div>
+      <div class="phase-meta">把数字算清楚，给他决定的理由</div>
+      <div class="phase-arrow">▸</div>
+    </div>
+    <div class="phase-body">
+      <div class="logic-box">
+        <strong>为什么要主动算账</strong>
+        客户不做决定，90%的情况是因为"没算清楚"。他脑子里有一笔糊涂账，不知道买楼到底值不值。你帮他把这笔账算清楚，他的决策阻力就消失了一半。算账要用他的真实数字，不是估算。
+      </div>
+
+      <div class="question-block">
+        <strong>算账前必问</strong>
+        <div class="q-item">您现在每个月大概交多少租金？</div>
+        <div class="q-item">租了几年了，合同什么时候到期？</div>
+        <div class="q-item">如果买楼，您大概能拿出多少首付？（了解资金情况）</div>
+        <div class="q-item">公司是有贷款资质的对吧？有没有做过经营贷？</div>
+      </div>
+
+      <h3>租vs买对比话术</h3>
+      <div class="script-block">
+        <div class="script-label"><div class="dot" style="background:var(--coral)"></div>话术</div>
+        <div class="script-text">
+          "我帮您算一笔账。您现在每年租金大概XX万——10年就是XX万，这笔钱全打出去了，楼还不是您的。<em>我们这里</em>，按您说的面积，总价大概XX万，贷款下来月供差不多XX万。跟您现在的租金比，每个月差不了多少，<em>但10年后楼在您名下</em>，是资产不是支出。"
+        </div>
+      </div>
+      <div class="tip"><strong>逻辑</strong>永远用客户自己报的数字。他说月租3万，你就拿3万算——这样他无法反驳，因为数字是他自己给的。</div>
+
+      <h3>税收优势话术</h3>
+      <div class="script-block">
+        <div class="script-label"><div class="dot" style="background:var(--coral)"></div>话术</div>
+        <div class="script-text">
+          "还有一点您的财务可能清楚——买楼有两个税收优惠。<em>购房发票可以抵公司的进项税</em>，房屋每年折旧也可以抵企业所得税。您把这个算进去，实际持有成本比表面上低不少。"
+        </div>
+      </div>
+      <div class="tip"><strong>逻辑</strong>税收话题要提，但不要自己算——说"让您财务算一下"，把决策推给内部人。同时这句话会让客户主动去找财务确认，等于给你多一次进入的机会。</div>
+
+      <h3>现房紧迫感话术</h3>
+      <div class="script-block">
+        <div class="script-label"><div class="dot" style="background:var(--coral)"></div>话术</div>
+        <div class="script-text">
+          "现房就两栋，一栋2000多平，一栋3200平。上周刚有一个客户在认真谈。<em>我不是催您</em>，但您如果有意向，最好这周先锁定一下——锁定意向不等于买，意向金是可以退的，但至少不会被别人先订走。"
+        </div>
+      </div>
+      <div class="tip"><strong>逻辑</strong>"意向金可以退"消除了锁定的风险感。客户最怕被套住，告诉他没有风险，他才愿意迈出这一步。</div>
+    </div>
+  </div>
+
+  <!-- Phase 5 -->
+  <div class="phase p5">
+    <div class="phase-header" onclick="togglePhase(this)">
+      <div class="phase-num">5</div>
+      <div class="phase-title">成交后 · 要求转介绍</div>
+      <div class="phase-meta">最容易被忽视的一步</div>
+      <div class="phase-arrow">▸</div>
+    </div>
+    <div class="phase-body">
+      <div class="logic-box">
+        <strong>为什么要主动要求转介绍</strong>
+        已入驻的客户是你最强的背书。同行圈子里，老板们会互相问"你在哪里""你觉得怎么样"。与其等他们自然传播，不如主动要求。入驻后30天，客户对园区感受最新鲜，这是最好的转介绍时机。
+      </div>
+
+      <div class="question-block">
+        <strong>入驻后30天必问</strong>
+        <div class="q-item">入驻之后感觉怎么样？有没有哪里比您预期的好，或者需要改进的地方？</div>
+        <div class="q-item">您身边有没有朋友也在找类似的办公或生产空间？</div>
+        <div class="q-item">如果您觉得还不错，方不方便帮我们在您的圈子里说一声？</div>
+      </div>
+
+      <h3>转介绍话术</h3>
+      <div class="script-block">
+        <div class="script-label"><div class="dot" style="background:#6030B0)"></div>话术</div>
+        <div class="script-text">
+          "您入驻也有一段时间了，感觉怎么样？……很高兴您满意。我想请您帮个忙——<em>您身边有没有</em>也在租厂房或者找产业园的朋友？不用您帮我们宣传，就是碰到聊起来的时候，随口提一下我们这里。<em>您说的话，比我说的管用多了。</em>"
+        </div>
+      </div>
+      <div class="tip"><strong>逻辑</strong>"您说的话比我说的管用"——这句话是真的，客户也知道是真的。这种真诚的表达会让对方更愿意帮忙。同时给了他一个低门槛的方式——"随口提一下"而不是"帮我拉人"。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ 异议处理 ══════════════ -->
+<div id="objections" class="section">
+  <div class="page-title">
+    <h1>常见异议处理</h1>
+    <p>客户说这些话，背后真正的意思是什么，怎么接</p>
+  </div>
+
+  <div class="objection open">
+    <div class="obj-q" onclick="toggleObj(this)"><span>「我再考虑考虑」</span></div>
+    <div class="obj-a">
+      <div class="obj-logic">背后的意思：没有到达决策点，还差一个理由，或者有顾虑没说出来。</div>
+      <h3>你需要先问出来他在考虑什么</h3>
+      <div class="question-block" style="margin:8px 0">
+        <strong>先问</strong>
+        <div class="q-item">您说再考虑——是还有什么具体的疑问，还是在等什么信息？</div>
+        <div class="q-item">是价格这边还需要研究一下，还是内部还要跟谁商量？</div>
+      </div>
+      <div class="obj-script">
+        听完他说的原因之后：<br><br>
+        "好的，我理解。我就直接问您——<em>如果这些问题都解决了</em>，您觉得这里适合吗？……那我们就一个一个来把它解决掉。"
+      </div>
+    </div>
+  </div>
+
+  <div class="objection">
+    <div class="obj-q" onclick="toggleObj(this)"><span>「价格太贵了」</span></div>
+    <div class="obj-a">
+      <div class="obj-logic">背后的意思：没有觉得值，或者没有想清楚租vs买的账。</div>
+      <div class="obj-script">
+        "贵——是和什么比？<br><br>
+        如果是和租金比，我们来算一笔账：<em>您现在每年租金是多少？</em>……（用他的数字算出10年总支出）……10年XX万，那个钱打出去楼还不是您的。<br><br>
+        我们这里均价XXXX元，买完10年后资产在您手上。<em>您说哪个贵？</em>"
+      </div>
+    </div>
+  </div>
+
+  <div class="objection">
+    <div class="obj-q" onclick="toggleObj(this)"><span>「其他园区比你们便宜」</span></div>
+    <div class="obj-a">
+      <div class="obj-logic">背后的意思：在做比较，还没有找到我们不可替代的理由。</div>
+      <div class="obj-script">
+        "您说的那个园区我知道。<em>我不说他们不好</em>，但您去问一下——<br><br>
+        第一，是现房吗？能买了下周就搬进来吗？<br>
+        第二，一楼层高多少？4.5米还是5米？<br>
+        第三，上层是几米？<br><br>
+        我们上层4.6米是太原目前同类园区里最高的，这个您去对比一下。<em>便宜的代价是什么</em>，值不值得，您自己判断。"
+      </div>
+    </div>
+  </div>
+
+  <div class="objection">
+    <div class="obj-q" onclick="toggleObj(this)"><span>「位置太偏了」</span></div>
+    <div class="obj-a">
+      <div class="obj-logic">背后的意思：对综改区不了解，或者以太原市区为基准在判断。</div>
+      <div class="obj-script">
+        "偏——是相对市区说的。我理解。<br><br>
+        但您要想的是：<em>5年后</em>，太晋一体化推进，T3开通，综改示范区的地位和现在完全不一样。市区的那些园区，价格会重新定价，但现在的窗口期不多了。<br><br>
+        而且您想，您的客户来拜访您——<em>从太原南站或者T3到这里，15分钟</em>。比在市区堵着还快。"
+      </div>
+    </div>
+  </div>
+
+  <div class="objection">
+    <div class="obj-q" onclick="toggleObj(this)"><span>「我们公司现在还没到需要买楼的时候」</span></div>
+    <div class="obj-a">
+      <div class="obj-logic">背后的意思：觉得规模不够大，或者不确定未来。这是最需要挖掘的一类客户。</div>
+      <div class="obj-script">
+        "您说现在还不到时候——我想问一下，您觉得要到什么阶段才算到时候？……<br><br>
+        我问这个，是因为<em>通常到了那个阶段，现房就没了</em>，或者价格不一样了。我们最小分户是1000平，总价大概500万，首付30%就是150万——您说的'还没到'是指资金上，还是业务上？"
+      </div>
+      <div class="tip" style="margin-top:10px"><strong>注意</strong>如果客户说是资金问题，帮他算贷款方案；如果是业务不确定，聊期房定制的可能性（500平起可订制）。</div>
+    </div>
+  </div>
+
+  <div class="objection">
+    <div class="obj-q" onclick="toggleObj(this)"><span>「竞品说他们也有类似的优势」</span></div>
+    <div class="obj-a">
+      <div class="obj-logic">背后的意思：被竞品话术影响了，需要重建差异化认知。</div>
+      <div class="obj-script">
+        "他们说什么我不知道，但有两个东西是<em>我们现在说得最实在的</em>：<br><br>
+        第一，现房。买了下个月可以搬，不用等，不用赌。<br>
+        第二，上层4.6米层高。您去量一下他们的，或者问一下销售，标准层高是多少——<em>这个数字不会骗人。</em>"
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ 快速参考 ══════════════ -->
+<div id="quickref" class="section">
+  <div class="page-title">
+    <h1>快速参考</h1>
+    <p>带看前过一遍，确保关键数字和话术都在脑子里</p>
+  </div>
+
+  <div class="quick-grid">
+    <div class="quick-card">
+      <h4>🏗️ 核心数字（不能说错）</h4>
+      <div class="quick-item">一层层高：7.2米</div>
+      <div class="quick-item">上层层高：4.6米（太原同类最高）</div>
+      <div class="quick-item">现房均价：约4800-5000元/㎡</div>
+      <div class="quick-item">现房：2栋，一栋约2000㎡，一栋约3200㎡</div>
+      <div class="quick-item">期房：500-10000㎡可定制</div>
+      <div class="quick-item">独立院子：约200㎡赠送</div>
+      <div class="quick-item">产权：工业用地大红本50年</div>
+      <div class="quick-item">T3距离：约5分钟车程</div>
+    </div>
+
+    <div class="quick-card">
+      <h4>✅ 已运营配套（必须熟记）</h4>
+      <div class="quick-item">员工食堂（全园共享）</div>
+      <div class="quick-item">共享阶梯会议室（可办论坛/路演）</div>
+      <div class="quick-item">共享会议室（扫码预约）</div>
+      <div class="quick-item">团建帐篷营地</div>
+    </div>
+
+    <div class="quick-card">
+      <h4>📋 政策背书（增加信任）</h4>
+      <div class="quick-item">山西省重点工程（连续多年）</div>
+      <div class="quick-item">综改示范区核心地段</div>
+      <div class="quick-item">太榆同城黄金交界节点</div>
+      <div class="quick-item">十四五重点专项示范工程</div>
+      <div class="quick-item">碳索未来大会主办方（连续4届）</div>
+    </div>
+
+    <div class="quick-card">
+      <h4>💰 算账模板（填空用）</h4>
+      <div class="quick-item">租金×12×10年 = 10年总支出</div>
+      <div class="quick-item">总价×30% = 首付参考</div>
+      <div class="quick-item">赠送面积折算：赠送㎡×均价 = 隐形优惠</div>
+      <div class="quick-item">税收：进项税抵扣 + 年度折旧抵所得税</div>
+    </div>
+
+    <div class="quick-card">
+      <h4>🚫 禁止说的话</h4>
+      <div class="quick-item">不说"我们是太原唯一7.2米"（一层是，上层不是唯一）</div>
+      <div class="quick-item">不说具体T3开通日期（以官方为准）</div>
+      <div class="quick-item">不承诺具体月供数字（必须实际计算后填入）</div>
+      <div class="quick-item">不说"意向金不退"（实际可退，不要说错）</div>
+    </div>
+
+    <div class="quick-card">
+      <h4>📞 跟进节奏</h4>
+      <div class="quick-item">看房后24小时内：发感谢+资料</div>
+      <div class="quick-item">3天后：问有没有问题，约二次到访</div>
+      <div class="quick-item">1周后：更新库存（"那栋有人在谈"）</div>
+      <div class="quick-item">T3新进展时：立刻发消息</div>
+      <div class="quick-item">成交后30天：要求转介绍</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end container -->
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function togglePhase(header) {
+  const phase = header.parentElement;
+  phase.classList.toggle('open');
+}
+
+function toggleObj(el) {
+  const obj = el.parentElement;
+  obj.classList.toggle('open');
+}
+</script>
+</body>
+</html>
